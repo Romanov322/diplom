@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Личный кабинет</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="header">
+    <h2>Мониторинг репутации</h2>
+    <div style="display: flex; align-items: center; gap: 24px;">
+        <span id="userNameSpan" style="font-weight: 500;"></span>
+        <nav>
+            <a href="dashboard.html">Дашборд</a>
+            <a href="profile.html">Личный кабинет</a>
+            <a href="brands.html">Управление брендами</a>
+            <a href="#" id="logoutLink">Выйти</a>
+        </nav>
+    </div>
+</div>
+<div class="container">
+    <h2>Мои бренды</h2>
+    <div id="brandsList"></div>
+    <button class="btn" onclick="window.location.href='brands.html'" style="margin-top: 20px; background: #1e6f3f; color: white; padding: 10px 20px; border: none; border-radius: 40px; cursor: pointer;">+ Добавить бренд</button>
+</div>
+<script src="js/auth.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>

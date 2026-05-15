@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Дашборд | Мониторинг репутации</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="header">
+    <h2>Мониторинг репутации</h2>
+    <div style="display: flex; align-items: center; gap: 24px;">
+        <span id="userNameSpan" style="font-weight: 500;"></span>
+        <nav>
+            <a href="dashboard.html">Дашборд</a>
+            <a href="profile.html">Личный кабинет</a>
+            <a href="brands.html">Управление брендами</a>
+            <a href="#" id="logoutLink">Выйти</a>
+        </nav>
+    </div>
+</div>
+
+<div class="filter-bar">
+    <div class="filter-group">
+        <label>Бренд</label>
+        <select id="brandSelect">
+            <option value="Сбербанк">Сбербанк</option>
+            <option value="Тинькофф">Тинькофф</option>
+            <option value="ВТБ">Альфа-Банк</option>
+        </select>
+    </div>
+    <div class="filter-group">
+        <label>Дата от</label>
+        <input type="date" id="dateFrom">
+    </div>
+    <div class="filter-group">
+        <label>Дата до</label>
+        <input type="date" id="dateTo">
+    </div>
+    <div class="filter-group">
+        <button id="applyFilterBtn">Применить фильтр</button>
+    </div>
+    <div class="filter-group">
+        <button id="exportExcelBtn" class="excel">скачать Excel</button>
+        <button id="exportPdfBtn" class="pdf">скачать PDF</button>
+    </div>
+</div>
+
+<div class="stats">
+    <div class="stat-card"><div class="stat-number" id="totalCount">-</div><div>Всего отзывов</div></div>
+    <div class="stat-card"><div class="stat-number" id="avgRating">-</div><div>Ср. рейтинг</div></div>
+    <div class="stat-card"><div class="stat-number" id="positivePercent">-</div><div>Позитивные (4-5)</div></div>
+    <div class="stat-card"><div class="stat-number" id="negativePercent">-</div><div>Негативные (1-2)</div></div>
+</div>
+
+<div class="section">
+    <h3>Топ-10 слов по бренду</h3>
+    <div id="wordsContainer" class="word-cloud">Загрузка...</div>
+</div>
+
+<div class="section">
+    <h3>Последние отзывы</h3>
+    <div style="overflow-x: auto;">
+        <table id="reviewsTable">
+            <thead><tr><th>Заголовок</th><th>Текст</th><th>Рейтинг</th><th>Дата</th></tr></thead>
+            <tbody id="reviewsBody"><tr><td colspan="4" class="loading">Загрузка...</td></tr></tbody>
+        </table>
+    </div>
+</div>
+
+<footer>Данные из микросервисов (Scraper + Storage)</footer>
+
+<script src="js/auth.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
